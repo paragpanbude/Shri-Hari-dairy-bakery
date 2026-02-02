@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Shree Hari Dairy & Bakery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',
+                            brown: '#4A2C2A',
+                            cream: '#FFFDD0',
+                            dark: '#1A1A1A'
+                        }
+                    },
+                    fontFamily: {
+                        decorative: ['"Great Vibes"', 'cursive'],
+                        body: ['"Poppins"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body bg-brand-cream text-brand-brown">
+
+    <!-- Navigation -->
+    <nav class="bg-brand-brown text-brand-gold p-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <i class="fas fa-bread-slice text-2xl"></i>
+                <span class="font-decorative text-3xl">Shree Hari</span>
+            </a>
+            <div class="hidden md:flex gap-6">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="services.html" class="hover:text-white transition">Services</a>
+                <a href="contact.html" class="hover:text-white transition font-bold border-b-2 border-brand-gold">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Header -->
+    <div class="bg-brand-gold py-12 text-center">
+        <h1 class="font-decorative text-6xl text-brand-brown">Get in Touch</h1>
+        <p class="text-xl mt-4">We'd love to hear from you!</p>
+    </div>
+
+    <!-- Contact Content -->
+    <section class="py-16 container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            
+            <!-- Contact Info -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4 border-b-2 border-brand-gold inline-block">Contact Details</h2>
+                    <p class="mt-4 text-lg"><i class="fas fa-phone-alt text-brand-gold mr-3"></i> <strong>Prachi Panbude:</strong> 9137784515</p>
+                    <p class="mt-2 text-lg"><i class="fas fa-map-marker-alt text-brand-gold mr-3"></i> From Sakkardara to each corner of Nagpur</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+                    <div class="flex gap-4">
+                        <a href="#" class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:opacity-80"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="bg-pink-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:opacity-80"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/919137784515" class="bg-green-500 text-white w-10 h-10 rounded-full flex items-center justify-center hover:opacity-80"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Map Placeholder -->
+                <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center text-gray-500">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.234567890123!2d79.0882!3d21.1458!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjHCsDA4JzQ0LjkiTiA3OcKwMDUnMTcuNSJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- Book Now Form -->
+            <div class="bg-white p-8 rounded-xl shadow-2xl border-t-8 border-brand-gold">
+                <h2 class="text-3xl font-bold mb-6 text-center font-decorative text-brand-brown">Book Now</h2>
+                <form id="bookingForm" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2">Your Name</label>
+                        <input type="text" id="name" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-brand-gold">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2">Phone Number</label>
+                        <input type="tel" id="phone" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-brand-gold">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2">Order Type</label>
+                        <select id="orderType" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-brand-gold">
+                            <option>Birthday Cake</option>
+                            <option>Pastries</option>
+                            <option>Bulk Order</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2">Message / Details</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-brand-gold"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-brown text-brand-gold py-3 rounded-lg font-bold hover:bg-opacity-90 transition">
+                        Send Request <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                    <p id="statusMessage" class="text-center text-sm text-gray-500 mt-2"></p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Script for Form Handling -->
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const orderType = document.getElementById('orderType').value;
+            const message = document.getElementById('message').value;
+
+            // 1. WhatsApp Integration
+            const waNumber = "919137784515";
+            const text = `*New Booking Request*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Order Type:* ${orderType}%0A*Message:* ${message}`;
+            const waURL = `https://wa.me/${waNumber}?text=${text}`;
+
+            // 2. Google Sheet Integration (Simulation/Placeholder)
+            // To make this work for real, you would send a POST request to your Google Apps Script Web App URL
+            /*
+            fetch('YOUR_GOOGLE_APPS_SCRIPT_URL', {
+                method: 'POST',
+                body: new FormData(document.getElementById('bookingForm'))
+            }).then(response => console.log('Success!', response))
+              .catch(error => console.error('Error!', error.message));
+            */
+
+            // Open WhatsApp
+            window.open(waURL, '_blank');
+            
+            // Show success message
+            document.getElementById('statusMessage').innerText = "Redirecting to WhatsApp to complete your order...";
+            document.getElementById('statusMessage').classList.add('text-green-600');
+        });
+    </script>
+
+</body>
+</html>

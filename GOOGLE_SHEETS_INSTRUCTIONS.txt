@@ -1,0 +1,64 @@
+INSTRUCTIONS FOR GOOGLE SHEETS INTEGRATION
+==========================================
+
+To connect the "Book Now" form to a Google Sheet:
+
+1. Go to Google Sheets (sheets.google.com) and create a new sheet.
+2. Go to Extensions > Apps Script.
+3. Delete any code in the script editor and paste the following code:
+
+```javascript
+var sheetName = 'Sheet1';
+var scriptProp = PropertiesService.getScriptProperties();
+
+function intialSetup () {
+  var activeSpreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  scriptProp.setProperty('key', activeSpreadsheet.getId());
+}
+
+function doPost (e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+
+  try {
+    var doc = SpreadsheetApp.openById(scriptProp.getProperty('key'));
+    var sheet = doc.getSheetByName(sheetName);
+
+    var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    var nextRow = sheet.getLastRow() + 1;
+
+    var newRow = headers.map(function(header) {
+      return header === 'timestamp' ? new Date() : e.parameter[header]
+    })
+
+    sheet.getRange(nextRow, 1, 1, newRow.length).setValues([newRow]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ 'result': 'success', 'row': nextRow }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  catch (e) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ 'result': 'error', 'error': e }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  finally {
+    lock.releaseLock();
+  }
+}
+```
+
+4. Save the project.
+5. Run the `intialSetup` function once (click the "Run" button). You might need to authorize permissions.
+6. Go to "Deploy" > "New deployment".
+7. Select type: "Web app".
+8. Set "Execute as" to "Me".
+9. Set "Who has access" to "Anyone" (Important!).
+10. Click "Deploy".
+11. Copy the "Web app URL".
+12. Open `contact.html` in your project.
+13. Uncomment the fetch code in the script section and replace 'YOUR_GOOGLE_APPS_SCRIPT_URL' with the URL you just copied.
+
+Note: The current form is set up to open WhatsApp immediately, which is often more effective for quick orders.
